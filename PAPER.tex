@@ -1,0 +1,753 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=24mm,bottom=25mm,left=27mm,right=27mm,headheight=23pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,enumitem,titlesec,needspace,fancyhdr}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,bookmarksopen=true]{hyperref}
+\definecolor{ink}{HTML}{182936}
+\definecolor{accent}{HTML}{075D67}
+\definecolor{quiet}{HTML}{445E65}
+\definecolor{rulegray}{HTML}{B5C9CB}
+\hypersetup{pdfauthor={Ali Uyar},pdftitle={Two Cartan subalgebras distinguished by relative uniform property Gamma},pdfsubject={Schafhauser, Tikuisis and White, Problem XLIX}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet} Two Cartan subalgebras and relative uniform property $\Gamma$}
+\fancyhead[R]{\small\sffamily\color{quiet} Ali Uyar}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet} Schafhauser--Tikuisis--White \enspace / \enspace Problem XLIX}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .35pt\hfill}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\large\bfseries\sffamily\color{accent}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalfont\bfseries\sffamily\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.25em plus .3em minus .25em}{.5em}
+\titlespacing*{\subsection}{0pt}{1em plus .3em minus .2em}{.4em}
+\setlist{nosep,topsep=.4em,itemsep=.35em,leftmargin=1.6em}
+\setlist[itemize]{label={\color{accent}\small$\bullet$}}
+\setlength{\parskip}{.33em plus .12em minus .10em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+
+\hyphenation{FixedPointTheorems GroupApproximation}
+\newtheoremstyle{house}{.45em}{.35em}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{house}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Diag}{Diag}
+\DeclareMathOperator{\id}{id}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cs}{C^*}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\av}[2]{\frac{1}{\abs{#1}}\sum_{#2\in #1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\begin{document}
+\thispagestyle{first}
+\color{ink}
+{\sffamily\small\bfseries\color{accent} SCHAFHAUSER--TIKUISIS--WHITE\quad / \quad PROBLEM XLIX}\par
+\vspace{.45em}
+{\sffamily\bfseries\fontsize{21.5}{25.5}\selectfont
+ Two Cartan subalgebras distinguished by\\
+ relative uniform property $\boldsymbol{\Gamma}$\par}
+\vspace{.45em}
+{\sffamily\color{ink}\textbf{Ali Uyar}\enspace\textperiodcentered\enspace
+ Independent Researcher, Austria\hfill 29 December 2026\par}
+{\small\sffamily\href{https://orcid.org/0009-0005-7490-8446}{ORCID 0009-0005-7490-8446}
+ \enspace\textperiodcentered\enspace\href{https://aliuyar.dev}{aliuyar.dev}
+ \enspace\textperiodcentered\enspace\href{mailto:ali@aliuyar.dev}{ali@aliuyar.dev}\par}
+\vspace{.55em}
+{\color{rulegray}\hrule height .7pt}
+\vspace{.8em}
+
+\textbf{Abstract.} We construct a simple separable unital nuclear $\cs$-algebra with two
+Cartan subalgebras distinguished by relative uniform property $\Gamma$.
+One admits norm-central sequences of partitions into projections splitting
+every ambient element uniformly over tracial states. For the other, a
+single self-adjoint contraction cannot be halved by any projection from
+the subalgebra in the uniform tracial ultrapower, even without centrality.
+This answers \href{https://arxiv.org/pdf/2506.10902v2\#page=48}{Problem XLIX of Schafhauser, Tikuisis and White} affirmatively.
+Point evaluations in a Weyl basis force maximal abelianness while
+preserving a fixed point obstruction on finite cubes.
+
+\section{The question and the separation}\label{sec:intro}
+
+How much does the ability to divide traces by central projections depend
+on the choice of Cartan subalgebra? For factors, Connes and Jones
+\cite{CJ} used relative property $\Gamma$ to distinguish two Cartan
+subalgebras. In the $\cs$-setting the uniform version of property
+$\Gamma$ originates in \cite{CETWW} and was developed in \cite{CETW}.
+Li's existence theorem \cite{Li} gives a Cartan subalgebra in every
+classifiable simple $\cs$-algebra. Schafhauser, Tikuisis and White ask
+whether, in one simple separable unital nuclear $\cs$-algebra, the
+relative uniform property can hold for one Cartan subalgebra and fail
+for another \cite[Problem XLIX, p.~48]{STW}.
+
+We answer this question by building both inclusions in a single norm
+inductive limit. The choice of completion matters here. For comparison,
+Elliott and Niu \cite[Remark 8.9]{EN2} transport a completed AF diagonal
+into a uniform tracial completion to obtain nonconjugate uniform Cartan
+subalgebras. In our example the two Cartan subalgebras already belong to
+the original norm-separable algebra. We require neither the unique
+extension property nor a presentation by a free action.
+
+\subsection*{Conventions}
+Let $A$ be unital with nonempty tracial state space $T(A)$, and let
+$\omega$ be a free ultrafilter on $\N=\{0,1,\dots\}$. Put
+\[
+ \norm{x}_{2,T(A)}=\sup_{\tau\in T(A)}\tau(x^*x)^{1/2},\qquad
+ J_\omega(A)=\{(x_m)\in\ell^\infty(A):
+                 \lim_{m\to\omega}\norm{x_m}_{2,T(A)}=0\}.
+\]
+The tracial Cauchy--Schwarz inequality gives the triangle inequality for
+this seminorm. Left and right multiplication by $a$ increase it by a
+factor of at most $\norm a$, using traciality on the right. Thus
+$J_\omega(A)$ is a closed two-sided ideal, since the seminorm is also
+bounded by the operator norm. Write
+$A^\omega=\ell^\infty(A)/J_\omega(A)$ and identify elements of $A$ with
+their constant images when the traces separate positive elements, as
+they will below. Each sequence of tracial states defines a \emph{limit trace} by
+\[
+ \rho([x_m])=\lim_{m\to\omega}\tau_m(x_m),\qquad \tau_m\in T(A).
+\]
+Cauchy--Schwarz makes this well defined. Write $T_\omega(A)$ for the
+set of these traces. For a unital inclusion $C\subseteq A$, restriction
+of traces shows that $J_\omega(C)\subseteq J_\omega(A)$. The induced
+map $\kappa_C:C^\omega\to A^\omega$ therefore has image precisely the
+classes with a bounded representative in $C$.
+
+\begin{definition}\label{def:gamma}
+For $S\subseteq A$, say that $C\subseteq A$ has relative uniform
+property $\Gamma$ with tests in $S$ if, for every integer $k\ge1$,
+there are projections $p_1,\ldots,p_k\in\kappa_C(C^\omega)\cap A'$
+with sum $1$ satisfying
+\begin{equation}\label{eq:split}
+ k\rho(ap_j)=\rho(a)
+ \quad(a\in S,\ \rho\in T_\omega(A),\ 1\le j\le k).
+\end{equation}
+\end{definition}
+
+Orthogonality follows from $\sum_{j\ne i}(p_jp_i)^*(p_jp_i)=0$,
+obtained by compressing the sum by $p_i$. Taking $S=C$ gives
+\cite[(2.3), Definition 3.5]{KLTV}, and $S=A$ gives the strong uniform
+property of \cite[Definition 3.1]{EN}, since
+$\rho(p_jap_j)=\rho(ap_j)$. The ambient case $C=A$ is
+\cite[Definition 2.1]{CETW}.
+
+We use Cartan subalgebras in the sense of Renault
+\cite[Definition 5.1]{Ren}. Thus $C$ is a unital maximal abelian
+$\cs$-subalgebra, admits a faithful conditional expectation $A\to C$,
+and is regular, meaning that
+\[
+ N_A(C)=\{v\in A:vCv^*\subseteq C,\ v^*Cv\subseteq C\}
+\]
+has dense linear span. This span is a $*$-algebra because normalizers are
+closed under products and adjoints.
+
+\begin{theorem}\label{thm:main}
+There exist a simple separable unital nuclear $\cs$-algebra $A$ with
+\mbox{$T(A)\ne\varnothing$}, Cartan subalgebras $D,B\subseteq A$, and a
+self-adjoint contraction $b\in B$ with the following properties for
+every free ultrafilter $\omega$.
+\begin{enumerate}
+\item The inclusion $D\subseteq A$ has relative uniform property
+$\Gamma$ with tests in $A$. Its witnesses lift to partitions of unity
+by projections in $D$ which are asymptotically central in norm.
+\item No projection $p\in\kappa_B(B^\omega)$ satisfies
+$2\rho(bp)=\rho(b)$ for all $\rho\in T_\omega(A)$.
+\end{enumerate}
+In particular the two inclusions give opposite answers for both test
+sets of Definition~\ref{def:gamma}, and no automorphism of $A$ carries
+$D$ onto $B$.
+\end{theorem}
+
+The construction separates two roles of multiplicity. The full
+diagonal $D$ distinguishes repeated copies of an evaluation. The
+subalgebra $B$ acts by one scalar on an entire multiplicity space.
+This leaves a large commutant at a finite stage. A sparse family of
+point evaluations turns that commutant into off-diagonal entries at
+later stages. A single such block can detect a norm, whereas its weight
+in a normalized matrix trace can be arbitrarily small. This difference
+permits both maximal abelianness and the obstruction in part~(2).
+
+\section{The connecting maps}\label{sec:system}
+
+For a nonempty finite set $J$, write $M_J=B(\ell^2(J))$, with diagonal
+$\Diag_J$, identity $1_J$ and normalized trace $\tr_{\abs J}$.
+Tensor products of matrices use the corresponding product bases.
+
+\begin{lemma}\label{lem:weyl}
+Let $H$ be a finite abelian group of order $h$ and put
+$W=H\times\widehat H$, where $\widehat H$ is the character group.
+There is an orthonormal basis $(U_w)_{w\in W}$ of
+$(M_H,\langle S,T\rangle=\tr_h(S^*T))$ consisting of unitaries.
+In this basis left multiplication $L:M_H\to M_W$ is a direct sum of
+$h$ defining representations up to unitary equivalence, and
+\begin{equation}\label{eq:weyl}
+ L(U_w)\ \text{is monomial},\qquad
+ L(T)_{w,w}=\tr_h(T)\quad(T\in M_H,\ w\in W).
+\end{equation}
+Here a monomial unitary is a permutation matrix with unit phases.
+\end{lemma}
+\begin{proof}
+For $a,t\in H$ and $\chi\in\widehat H$ set
+$U_{a,\chi}e_t=\chi(t)e_{a+t}$. These unitaries satisfy
+\[
+ U_{a,\chi}U_{b,\psi}=\chi(b)U_{a+b,\chi\psi}.
+\]
+Distinct shifts have disjoint support. For equal shifts the inner
+product is the mean of $\overline\chi\psi$, zero for a nontrivial
+character by translating the sum.
+
+There are $h$ characters, as is seen on each cyclic factor of $H$ by
+choosing a root of unity for its generator. Thus we have $h^2$
+orthonormal matrices. The product formula
+proves monomiality and the diagonal entry is
+$\langle U_w,TU_w\rangle=\tr_h(T)$. Finally, the unitary taking a
+matrix to its $h$ columns, each scaled by $h^{-1/2}$, intertwines left
+multiplication with $h$ copies of the defining~representation.
+\end{proof}
+
+Choose positive integers $t_n$ so that every positive integer occurs
+infinitely often, for instance by concatenating $(1),(1,2),(1,2,3),\dots$.
+Let $H_0$ be trivial and $I_0$ a singleton. Define
+\[
+ T_n=\Z/t_n\Z,\qquad H_{n+1}=H_n\times T_n,\qquad
+ h_n=\abs{H_n},\qquad W_n=H_n\times\widehat H_n.
+\]
+At step $n$ use the cube $K_n=[-1,1]^{I_n}$ with the sup metric and put
+\[
+ A_n=C(K_n,M_{I_n}\otimes M_{H_n}),\qquad
+ B_n=C(K_n,\Diag_{I_n}\otimes\C 1_{H_n}).
+\]
+We call $i\in I_n$ the block index and $H_n$ the internal index.
+Choose a finite nonempty $1/(n+1)$-net $F_n\subseteq K_n$. Take a
+disjoint set $O_n$ of size $16\cdot 2^n\abs{F_n}$ and set
+\[
+ E_n=O_n\sqcup F_n,\qquad I_{n+1}=(I_n\times W_n)\times E_n.
+\]
+For $e\in O_n$ and $w\in W_n$, let
+$\pi_{e,w}:K_{n+1}\to K_n$ denote the coordinate projection given by
+\mbox{$\pi_{e,w}(y)_i=y_{((i,w),e)}$}. Each such projection is a
+$1$-Lipschitz surjection.
+
+Define $\phi_n:A_n\to A_{n+1}$ by the following direct sum at $y\in K_{n+1}$.
+The indices listed specify the placement of the summands in $I_{n+1}$.
+Each block index carries the internal space $\ell^2(H_{n+1})$.
+\begin{itemize}
+\item For $e\in O_n$ and $w\in W_n$, use on $((i,w),e)$, $i\in I_n$,
+the ordinary summand
+\begin{equation}\label{eq:ord}
+             f(\pi_{e,w}(y))\otimes 1_{T_n}.
+\end{equation}
+\item For $z\in F_n$, use on all $((i,w),z)$ a single point summand
+\begin{equation}\label{eq:pt}
+ R_n(f(z)),\qquad R_n(X)=(\id_{M_{I_n}}\otimes L_n)(X)
+                                      \otimes 1_{H_{n+1}},
+\end{equation}
+where $L_n$ is from Lemma~\ref{lem:weyl} for $H_n$.
+\end{itemize}
+Each label in $E_n$ accounts for exactly $\abs{I_n}h_n^2 h_{n+1}$
+rows. Thus the formulas fill the target matrix and define a unital
+$*$-homomorphism. It is isometric by surjectivity of any ordinary
+coordinate projection. Since $L_n(1)=1$, a block scalar
+$(c_i)_{i\in I_n}\in B_n$ has new scalar entries
+\begin{equation}\label{eq:entries}
+ (\phi_n(c))_{((i,w),e)}(y)=
+ \begin{cases}
+ c_i(\pi_{e,w}(y)),& e\in O_n,\\
+ c_i(e),&e\in F_n.
+ \end{cases}
+\end{equation}
+In particular $\phi_n(B_n)\subseteq B_{n+1}$. Write $\phi_{n,m}$ for
+the composite from $n$ to $m\ge n$, including the identity for $m=n$.
+Identifying stages along these isometries, take the norm closures
+\[
+ A=\overline{\bigcup_n A_n},\qquad B=\overline{\bigcup_n B_n}\subseteq A.
+\]
+
+\section{Norm detection and the ambient algebra}\label{sec:ambient}
+
+Following one ordinary summand at each step from $n$ to $m$ gives a
+$1$-Lipschitz surjection $P:K_m\to K_n$. Choosing one copy in each
+amplification gives a constant isometry $V$ from $\ell^2(I_n\times H_n)$
+into $\ell^2(I_m\times H_m)$. Repeated compression of
+\eqref{eq:ord} gives
+\begin{equation}\label{eq:path}
+ V^*\phi_{n,m}(f)(y)V=f(Py)\quad (f\in A_n,\ y\in K_m).
+\end{equation}
+For $x\in K_n$, take a preimage under $P$ and approximate it by a point
+of $F_m$. Thus $P(F_m)$ is a $1/(m+1)$-net in $K_n$. In particular,
+for fixed $n$ and $f\in A_n$,
+\begin{equation}\label{eq:detect}
+ \lim_{m\to\infty}\max_{z\in F_m}\norm{\phi_{n,m}(f)(z)}=\norm f .
+\end{equation}
+Indeed, the maximum is at most $\norm f$, and \eqref{eq:path} bounds it
+below by the maximum of $\norm{f(\cdot)}$ on $P(F_m)$, which tends to
+$\norm f$ by uniform continuity.
+
+\begin{prop}\label{prop:ambient}
+$A$ is simple, separable, unital and nuclear, and $T(A)$ is nonempty
+and weak-$*$ compact.
+\end{prop}
+\begin{proof}
+The units agree and the stages are separable, for example by polynomial
+approximation of the entries. Their countable union is dense.
+
+\smallskip\noindent\emph{Simplicity.}
+Given $0\ne f\in A_n$, choose $m\ge n$ and $z\in F_m$ such that
+$\phi_{n,m}(f)(z)\ne0$ by \eqref{eq:detect}. Since $R_m$ is faithful,
+$g=\phi_{n,m+1}(f)$ has a nonzero constant entry $g_{ij}=c$ in the
+point summand for $z$. With constant matrix units of $A_{m+1}$ we have
+$\sum_k c^{-1}e_{ki}g e_{jk}=1$. Every proper closed two-sided ideal
+of $A$ therefore meets each $A_n$ trivially. The quotient map is
+isometric on each stage, hence on $A$ by density, so the ideal is zero.
+
+\smallskip\noindent\emph{Traces.}
+Given any tracial states $\sigma_m$ on $A_m$ and a free ultrafilter
+$\mathcal U$ on $\N$, set
+\begin{equation}\label{eq:tracelimit}
+ \tau(f)=\lim_{m\to\mathcal U}\sigma_m(\phi_{n,m}(f))
+ \qquad(f\in A_n).
+\end{equation}
+The tail $m\ge n$ suffices. Boundedness gives existence, and composition
+of the maps gives agreement on overlaps. Linearity, traciality,
+positivity on squares and normalization pass to the limit on the union
+and then by contractivity to its completion. In particular one may use
+normalized evaluation traces at arbitrary points of the cubes. The
+tracial state space is weak-$*$ closed in the dual unit ball, hence
+compact. Every such trace is faithful by simplicity. Indeed its
+$2$-seminorm kernel is a proper closed two-sided ideal by the same
+multiplication bounds used for $J_\omega(A)$.
+
+\smallskip\noindent\emph{Completely positive approximations.}
+Write $d_n=\abs{I_n}h_n$. First extend evaluation at $x\in K_n$ to a
+unital completely positive map $u_x:A\to M_{d_n}$. Starting at $x_n=x$,
+choose recursively $x_{m+1}$ over $x_m$ along one ordinary projection
+and an isometry $J_m$ selecting one copy of that summand. Set $V_n=1$
+and $V_{m+1}=J_mV_m$. The maps
+\[
+ A_m\longrightarrow M_{d_n},\qquad f\longmapsto V_m^*f(x_m)V_m
+ \qquad(m\ge n)
+\]
+agree on successive stages by \eqref{eq:ord}. At every matrix size
+these are compressions of evaluations, hence positive contractions.
+Their common extension is completely positive, since every positive
+matrix over $A$ can be approximated by $X^*X$ with the entries of $X$
+in a common stage, by approximating its square root.
+
+For a finite set $\mathcal F\subset A$ and $\varepsilon>0$, approximate
+each $a\in\mathcal F$ by $f_a\in A_n$ within $\varepsilon/4$ at a
+common stage. Choose finitely many $x_j\in K_n$ and a continuous
+partition of unity $(w_j)$ such that
+$\norm{f_a(y)-f_a(x_j)}<\varepsilon/4$ whenever $w_j(y)>0$, for all
+$a$. For instance take a finite cover by balls of a common radius $r$
+from uniform continuity and normalize the functions
+$\max\{0,r-d(y,x_j)\}$ by their sum. Use the maps
+\[
+ A\xrightarrow{u}\bigoplus_j M_{d_n}\xrightarrow{v} A_n\subset A,
+ \qquad u(a)=(u_{x_j}(a))_j,\qquad v((X_j)_j)(y)=\sum_j w_j(y)X_j .
+\]
+Both are unital completely positive contractions, for the return map
+is pointwise a convex combination at every matrix size. We have
+$\norm{vu(f_a)-f_a}\le\varepsilon/4$ and hence
+$\norm{vu(a)-a}\le 3\varepsilon/4$. This proves nuclearity by the completely positive approximation property.
+\end{proof}
+
+\section{The block-scalar Cartan subalgebra}\label{sec:block}
+
+For $f\in A_n$ write $f_{ij}$ for its $M_{H_n}$-valued entries. The
+block-scalar expectation $P_n:A_n\to B_n$ is given pointwise by
+\begin{equation}\label{eq:expect}
+ (P_nf)_{ij}=\delta_{ij}\tr_{h_n}(f_{ii})1_{H_n}.
+\end{equation}
+
+\Needspace{8\baselineskip}\begin{lemma}\label{lem:expect}
+The maps $P_n$ induce a faithful conditional expectation $P:A\to B$.
+\end{lemma}
+\begin{proof}
+With $u,v\in H_n$ and $i\in I_n$, put
+$K_{iuv}=h_n^{-1/2}e_{(i,v),(i,u)}$. Direct multiplication gives
+\[
+ P_nf=\sum_{i,u,v}K_{iuv}^* f K_{iuv},\qquad
+ \sum_{i,u,v}K_{iuv}^*K_{iuv}=1.
+\]
+Thus $P_n$ is a unital completely positive contraction, and it fixes
+$B_n$. The $K_{iuv}$ commute with $B_n$, giving both module identities.
+On ordinary summands the normalized trace is unchanged by identity
+amplification. On a point summand the diagonal block with index
+$((i,w),z)$ is $\tr_{h_n}(f_{ii}(z))1_{H_{n+1}}$ by
+\eqref{eq:weyl}. This proves
+\begin{equation}\label{eq:compat}
+ P_{n+1}\phi_n=\phi_nP_n.
+\end{equation}
+Hence the maps define a contraction on the union with range in $B$.
+Its extension fixes $B$ and is a $B$-bimodule map by density, using a
+common stage for products. Complete positivity passes to the limit by
+approximation of matrix squares as in Proposition~\ref{prop:ambient}.
+
+Each $P_m$ preserves normalized evaluation traces. Taking such traces
+in \eqref{eq:tracelimit} and using \eqref{eq:compat} gives a faithful
+trace $\tau$ on $A$ satisfying $\tau P=\tau$. Consequently
+$P(a^*a)=0$ implies $\tau(a^*a)=0$ and $a=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:regular}
+$B$ is regular in $A$.
+\end{lemma}
+\begin{proof}
+Consider sections with at most one occupied block in each block row
+and column, each occupied block of the form $\lambda U_w$ with
+$\lambda\in C(K_n)$ and $w\in W_n$ fixed for that block. Multiplying
+a block scalar on both sides by such a section and its adjoint, in
+either order, gives another block scalar. These sections span $A_n$,
+since every individual block expands in the Weyl basis with continuous
+coefficients.
+
+Their form persists under the connecting maps. In \eqref{eq:ord},
+$U_{a,\chi}\otimes 1_{T_n}$ is the Weyl unitary for translation by
+$(a,0)$ and the character $(s,t)\mapsto\chi(s)$. In \eqref{eq:pt},
+an occupied block becomes a scalar multiple of a monomial unitary on
+$W_n$ tensored with $1_{H_{n+1}}$. Its nonzero entries occupy distinct
+rows and columns within the old block, and distinct old blocks have
+disjoint row and column sets. The identity on the new internal space
+is itself a Weyl unitary. Since the summands are disjoint, the asserted
+form is preserved. Each section therefore normalizes all subsequent
+$B_m$, hence $B$ by continuity. Their span contains the dense union.
+\end{proof}
+
+\begin{prop}\label{prop:B}
+$B$ is a Cartan subalgebra of $A$.
+\end{prop}
+\begin{proof}
+It remains to show that $B'\cap A=B$, as $B$ is abelian and unital.
+Let $a\in B'\cap A$ and choose $f\in A_n$ with
+$\norm{a-f}<\varepsilon$. For each $m\ge n$ write
+$g=\phi_{n,m+1}(f)$. Let $Q$ be averaging over conjugations by the
+constant block signs
+\[
+ u_s=\sum_{i\in I_{m+1}}s_i e_{ii}\otimes1_{H_{m+1}},
+ \qquad s\in\{-1,1\}^{I_{m+1}} .
+\]
+Averaging $s_i s_j$ kills precisely the off-diagonal
+blocks. Since $u_s\in B$, each $\norm{g-u_sgu_s^*}$ is at most
+$2\norm{f-a}$, so $\norm{g-Qg}\le2\varepsilon$.
+
+Although $Q$ retains whole internal matrices, on the point summand
+for $z\in F_m$ every retained block of $g$ is scalar by \eqref{eq:weyl}.
+There $Qg$ agrees with $P_{m+1}g$. Compressing $g-Qg$ to this summand
+and using \eqref{eq:compat} gives
+\[
+ \norm{\phi_{n,m}(f-P_nf)(z)}
+ =\norm{R_m\big(\phi_{n,m}(f-P_nf)(z)\big)}
+ \le 2\varepsilon .
+\]
+The equality uses the isometry of $R_m$. Taking the maximum over $F_m$
+and then using \eqref{eq:detect} gives $\norm{f-P_nf}\le2\varepsilon$.
+Thus $\norm{a-P_nf}\le3\varepsilon$, proving $a\in B$ by closedness.
+Lemmas~\ref{lem:expect} and~\ref{lem:regular} finish the proof.
+\end{proof}
+
+\section{The full diagonal and trace division}\label{sec:full}
+
+We now choose a second basis at each stage, leaving the maps $\phi_n$
+unchanged. Start with the one-dimensional basis at stage zero. Given
+the basis at $n$, at stage $n+1$ decompose each summand into copies of
+the preceding matrix space. For \eqref{eq:ord} this uses the standard
+basis of $\ell^2(T_n)$. For \eqref{eq:pt} use the column decomposition
+of Lemma~\ref{lem:weyl} on the internal matrix factor and then the
+identity amplification. On each resulting copy use the chosen basis
+at $n$. All these choices are constant over the cube. In these bases
+$\phi_n(f)(y)$ is the direct sum of
+\begin{equation}\label{eq:copies}
+ \begin{aligned}
+ &t_n\ \text{copies of } f(\pi_{e,w}(y))
+                   &&(e\in O_n,\ w\in W_n),\\
+ &h_n h_{n+1}=h_n^2t_n\ \text{copies of } f(z)
+                   &&(z\in F_n).
+ \end{aligned}
+\end{equation}
+Let $D_n$ consist of all continuous diagonal sections in this basis.
+Then $\phi_n(D_n)\subseteq D_{n+1}$ and $D=\overline{\bigcup_n D_n}$
+is a unital abelian subalgebra of $A$.
+
+\begin{prop}\label{prop:D}
+$D$ is a Cartan subalgebra of $A$.
+\end{prop}
+\begin{proof}
+The diagonal maps $E_n^D(f)=\sum_j e_{jj} f e_{jj}$ in the chosen bases
+are unital completely positive $D_n$-bimodule projections preserving
+normalized evaluation traces. By \eqref{eq:copies} they commute with
+the connecting maps. The extension and faithfulness argument of
+Lemma~\ref{lem:expect} gives a faithful conditional expectation onto $D$.
+A scalar function times a matrix unit is sent to a section with at
+most one nonzero entry in each row and column at every later stage,
+by iterating \eqref{eq:copies}. It therefore normalizes $D$, and such
+sections span each $A_n$. Finally, if $a\in D'\cap A$ and $f\in A_n$
+is within $\varepsilon$ of $a$, averaging over all constant diagonal
+signs in the chosen basis at $n$ gives exactly $E_n^D(f)$. Each
+conjugate is within $2\varepsilon$ of $f$, so
+$\norm{a-E_n^D(f)}\le3\varepsilon$. This proves maximal abelianness.
+\end{proof}
+
+\begin{prop}\label{prop:split}
+For each $k\ge1$ there are partitions of unity by projections
+$(q_{m,j})_{j=1}^k$ in $D$, indexed by $m\in\N$, such that for every
+$a\in A$ and every $j$,
+\[
+ \lim_m\norm{[q_{m,j},a]}=0,\qquad
+ \lim_m\sup_{\tau\in T(A)}\abs{k\tau(aq_{m,j})-\tau(a)}=0 .
+\]
+\end{prop}
+\begin{proof}
+For each $m$ choose $n\ge m$ with $t_n=k$. Divide each family of
+identical copies in \eqref{eq:copies} into groups of $k$. Let $q_{m,j}$
+project onto position $j$ in every group simultaneously. These constant
+diagonal projections in $D_{n+1}$ sum to $1$ and commute with
+$\phi_n(A_n)$. The constant partial isometry $v$ carrying position $j$
+to position $\ell$ by the identity within each group also commutes
+with $\phi_n(A_n)$. Hence for $c\in A_n$ and $\tau\in T(A)$,
+\[
+ \tau(cq_{m,j})=\tau(cv^*v)=\tau(vcv^*)=\tau(cq_{m,\ell}).
+\]
+Summation gives $k\tau(cq_{m,j})=\tau(c)$. For $c$ in any fixed stage
+these identities hold for all sufficiently large $m$. Replacing $c$
+by $a$ costs at most $2\norm{a-c}$ in the commutator and
+\mbox{$(k+1)\norm{a-c}$} in the trace difference, uniformly in $\tau$.
+Density proves both limits.
+\end{proof}
+
+\Needspace{13\baselineskip}\section{A fixed point obstruction to halving}\label{sec:obstruction}
+
+Let $b_0(x)=x$ in $A_0=B_0=C([-1,1])$ and let $b\in B$ be its image.
+Put $b_n=\phi_{0,n}(b_0)$ and write $b_{n,i}$ for its scalar entries. These are real and
+bounded in absolute value by $1$.
+
+\begin{lemma}\label{lem:defect}
+For every $y\in K_n$,
+\begin{equation}\label{eq:defect}
+ \av{I_n}{i}\abs{b_{n,i}(y)-y_i}
+ \le\delta_n,\qquad \delta_n=\frac14-\frac{1}{4\cdot2^n}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At stage zero the left side vanishes. At the next stage, for fixed
+$e\in O_n$ and $w\in W_n$, the mean over $i$ is exactly the preceding
+mean at $\pi_{e,w}(y)$ by \eqref{eq:entries}. For a point label the
+mean is at most $2$. Since all labels have equal weight, the next mean
+is bounded by
+\[
+ \delta_n+2\frac{\abs{F_n}}{\abs{E_n}}
+ =\delta_n+\frac{2}{16\cdot2^n+1}
+ \le\delta_n+\frac{1}{8\cdot2^n}=\delta_{n+1}.
+\]
+This completes the induction.
+\end{proof}
+
+If $v\in B_n$ is a self-adjoint contraction, the vector of its entries
+defines a continuous map $K_n\to K_n$. At a fixed point $y$ we have
+$v_i(y)=y_i$, so the normalized trace $\sigma$ at $y$ satisfies
+$\abs{\sigma(v^2-b_nv)}\le\delta_n$ by \eqref{eq:defect}. A symmetry
+$v=2p-1$ halving $b_n$ in the sense $\sigma(b_nv)=0$ would make the
+left side equal to $1$. To apply this observation in the quotient we
+need to control the error for representatives that need not be
+projections or even self-adjoint.
+
+\begin{lemma}\label{lem:scalar}
+Set $\lambda(z)=\max\{-1,\min\{1,\operatorname{Re}z\}\}$.
+For $p,c\in\C$ with $\abs c\le1$, put $z=2p-1$ and $x=\lambda(z)$.
+Then
+\begin{equation}\label{eq:scalar}
+ \abs{1-cz}\le\abs{c-x}+\tfrac14+64\abs{p^2-p}^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose the nearer sign $r\in\{-1,1\}$ to $z$, breaking ties arbitrarily.
+The farther sign is at distance at least $1$, so
+$\abs{z-r}\le\abs{z^2-1}=4\abs{p^2-p}$. Also
+$\abs{x-r}\le\abs{z-r}$ by projection onto the interval. From
+\[
+ 1-cz=(r-x)r+(x-c)r+c(r-z)
+\]
+we get the bound $\abs{x-c}+8s$ for $s=\abs{p^2-p}$. Now
+$8s\le\tfrac14+64s^2$ by expanding $(8s-\tfrac12)^2\ge0$.
+\end{proof}
+
+\begin{prop}\label{prop:gap}
+For every $p\in B$ there exists $\tau\in T(A)$ such that
+\begin{equation}\label{eq:gap}
+ \abs{\tau(1-b(2p-1))}
+ \le \tfrac34+64\,\tau\big((p^2-p)^*(p^2-p)\big).
+\end{equation}
+\end{prop}
+\begin{proof}
+Write $G_c(p)=1-c(2p-1)$ and $R(p)=(p^2-p)^*(p^2-p)$.
+First take $p\in B_n$ with scalar entries $p_i$. Brouwer's fixed point
+theorem applied to the continuous self-map
+\[
+ K_n\longrightarrow K_n,\qquad
+ y\longmapsto\big(\lambda(2p_i(y)-1)\big)_{i\in I_n}
+\]
+gives $y$ with $\lambda(2p_i(y)-1)=y_i$ for all $i$. Let $\sigma_n$
+be the normalized evaluation trace at $y$. All internal blocks have
+the same rank, so the trace on $B_n$ is the arithmetic mean of the
+scalar entries there. Averaging \eqref{eq:scalar} with
+$c=b_{n,i}(y)$ gives
+\begin{align}
+ \abs{\sigma_n(G_{b_n}(p))}
+ &\le \av{I_n}{i}\abs{b_{n,i}(y)-y_i}
+             +\tfrac14+64\,\sigma_n(R(p))\notag\\
+ &\le \tfrac12+64\,\sigma_n(R(p)) \label{eq:stagegap}
+\end{align}
+by Lemma~\ref{lem:defect}.
+
+\newpage
+An evaluation trace at a single stage need not extend to $A$. Instead,
+fix $p\in B_i$ and for every $n\ge i$ choose $\sigma_n$ by applying
+\eqref{eq:stagegap} to $\phi_{i,n}(p)$. The expressions $G$ and $R$
+commute with unital $*$-homomorphisms, with both arguments transported
+for $G$. Formula~\eqref{eq:tracelimit} therefore gives a trace $\tau$
+on $A$ with $\abs{\tau(G_b(p))}\le\tfrac12+64\,\tau(R(p))$.
+
+Finally for $p\in B$, choose $q$ in the union of the $B_i$ so close
+that $\norm{G_b(p)-G_b(q)}$ and \mbox{$\norm{R(p)-R(q)}$} are both less than
+$1/512$, using norm continuity of the two polynomials. For the trace
+just obtained for $q$, contractivity bounds $\abs{\tau(G_b(p))}$ by
+$\tfrac12+65/512+64\,\tau(R(p))$. Since $\tfrac12+65/512<\tfrac34$, this proves \eqref{eq:gap}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Propositions~\ref{prop:ambient}, \ref{prop:B} and~\ref{prop:D} establish
+the ambient and Cartan assertions. For every free $\omega$, the classes
+$[q_{m,j}]$ of Proposition~\ref{prop:split} commute with $A$ and satisfy
+\eqref{eq:split} for $S=A$, since the estimates hold uniformly over all
+choices of the traces at each $m$.
+
+Suppose $p=[p_m]\in\kappa_B(B^\omega)$ were a projection halving $b$
+for all limit traces. Choose a bounded representative with $p_m\in B$.
+For each $m$ choose $\tau_m$ from Proposition~\ref{prop:gap} for $p_m$.
+Idempotence in the quotient gives
+\[
+ \lim_{m\to\omega}\tau_m(R(p_m))\le
+ \lim_{m\to\omega}\sup_{\tau\in T(A)}\tau(R(p_m))=0 .
+\]
+But for the limit trace $\rho$ of these very $\tau_m$, the left side
+of \eqref{eq:gap} tends along $\omega$ to
+\mbox{$\abs{1-2\rho(bp)+\rho(b)}=1$}, contradicting the bound $3/4$.
+This argument uses neither centrality nor the other member of a
+partition. Since $b\in B$, it rules out both test conventions at $k=2$.
+
+Finally an automorphism permutes $T(A)$ and thus acts coordinatewise
+on $A^\omega$, preserving the set of limit traces under pullback.
+It takes bounded representatives in a subalgebra to representatives
+in its image. Hence it preserves the relative property, proving the
+nonconjugacy assertion and in particular $D\ne B$.
+\end{proof}
+
+\section{Formal verification}\label{sec:formal}
+
+The accompanying Lean theorem \texttt{stw\_problem\_XLIX} in
+\texttt{Audit.lean} asserts the existence of one nontrivial unital
+$\cs$-algebra with separability, simplicity, completely positive
+approximations and a tracial state, and of two distinct Cartan
+subalgebras with the four relative property conclusions of
+Theorem~\ref{thm:main}. The public statement expands the Cartan
+conditions and quantifies over bounded representatives. Its trace
+kernel predicate tests $\tau(x_m^*x_m)$ against every positive
+tolerance uniformly in $\tau$. The sum, adjoint, idempotence and
+commutator equations hold modulo this kernel. Trace division is tested
+against every sequence of tracial states for every ultrafilter
+containing the tails.
+
+In the namespace \texttt{XLIX}, \texttt{good\_renault} and
+\texttt{bad\_renault} establish the two Cartan assertions.
+The declarations \texttt{good\_ultra} and \texttt{bad\_ultra} give the
+two outcomes for the specified test sets. The stronger single-element
+obstruction is \texttt{bad\_no\_half}, using \texttt{test\_limit} for
+\eqref{eq:gap}. Nonconjugacy is a consequence drawn here from the
+separation.
+
+Two independent clean-room audits on Linux x86-64 used Lean 4.37.0 and
+Mathlib v4.37.0. Both builds completed 7,928 jobs with automatic implicit
+declarations disabled and warnings treated as errors. All 138 direct
+constants in the public type come from Init or Mathlib. The proof uses
+only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}
+as axioms. Both fresh kernel replays passed. These checks cover the
+formal statement and proof.
+
+The 41 original Lean files contain 3,730 lines. They use five modules
+adapted from \href{https://github.com/harfe/fixed-point-theorems-lean4}{\mbox{FixedPointTheorems}}
+for Brouwer's theorem and eight from
+\href{https://github.com/SauersML/group-approximation}{GroupApproximation}
+for the inductive limit. The count excludes these modules and the separate
+type checker.
+
+\clearpage
+\begingroup
+\raggedright
+\begin{thebibliography}{CETWW}
+\setlength{\itemsep}{.55em}\setlength{\parsep}{0pt}
+\bibitem[CETW]{CETW}
+J.~Castillejos, S.~Evington, A.~Tikuisis and S.~White,
+\emph{Uniform property $\Gamma$},
+Int. Math. Res. Not. IMRN (2022), no.~13, 9864--9908.
+
+\bibitem[CETWW]{CETWW}
+J.~Castillejos, S.~Evington, A.~Tikuisis, S.~White and W.~Winter,
+\emph{Nuclear dimension of simple $\cs$-algebras},
+Invent. Math. \textbf{224} (2021), no.~1, 245--290.
+
+\bibitem[CJ]{CJ}
+A.~Connes and V.~F.~R.~Jones,
+\emph{A $\mathrm{II}_1$ factor with two nonconjugate Cartan subalgebras},
+Bull. Amer. Math. Soc. (N.S.) \textbf{6} (1982), no.~2, 211--212.
+
+\bibitem[EN1]{EN}
+G.~A.~Elliott and Z.~Niu,
+\emph{On the small boundary property, $\mathcal Z$-absorption, and Bauer
+simplexes}, \arxiv{2406.09748v2} (2025).
+
+\bibitem[EN2]{EN2}
+G.~A.~Elliott and Z.~Niu,
+\emph{Uniform measure equivalence relations, hyperfiniteness, and Cartan
+pairs}, \arxiv{2611.40364v1} (2026).
+
+\bibitem[KLTV]{KLTV}
+G.~Kopsacheilis, H.-C.~Liao, A.~Tikuisis and A.~Vaccaro,
+\emph{Uniform property $\Gamma$ and the small boundary property},
+\arxiv{2406.09808v4} (2025).
+
+\bibitem[Li]{Li}
+X.~Li, \emph{Every classifiable simple $\cs$-algebra has a Cartan subalgebra},
+Invent. Math. \textbf{219} (2020), no.~2, 653--699.
+
+\bibitem[Ren]{Ren}
+J.~Renault, \emph{Cartan subalgebras in $\cs$-algebras},
+Irish Math. Soc. Bull. \textbf{61} (2008), 29--63.
+
+\bibitem[STW]{STW}
+C.~Schafhauser, A.~Tikuisis and S.~White,
+\emph{Nuclear $\cs$-algebras: 99 problems}, \arxiv{2506.10902v2}
+(2026), Problem XLIX, pp.~48--49.
+\end{thebibliography}
+\endgroup
+
+\medskip
+{\footnotesize\textbf{2020 Mathematics Subject Classification.} Primary 46L05. Secondary 46L35, 46L55.\par
+\textbf{Keywords.} Cartan subalgebra, relative uniform property $\Gamma$, tracial ultrapower, inductive limit, fixed point.\par}
+
+\Needspace{10\baselineskip}\section*{Proof and data availability}
+{\small
+\url{https://github.com/aliuyar1234/two-cartans-relative-gamma-lean4}\par
+\url{https://doi.org/10.5281/zenodo.25747209}\par
+Proof commit \href{https://github.com/aliuyar1234/two-cartans-relative-gamma-lean4/commit/0474988e1aa634ff617f35dc4ad9c1236f5aba42}{\texttt{0474988e1aa634ff617f35dc4ad9c1236f5aba42}}.\par
+The release includes the Lean sources and dependency pins.
+See \texttt{VERIFICATION.md} for input hashes and replay instructions
+and \texttt{SOURCES.md} for upstream revisions.\par}
+\medskip
+{\small\raggedright\textbf{Acknowledgement.} AI coding agents operated by the author assisted with mathematical development, Lean formalization, computation, testing and exposition. Adapted Lean modules from FixedPointTheorems (MIT) and GroupApproximation (Apache-2.0) retain their upstream licenses and notices. Independent human peer review is pending.\par}
+\end{document}
